@@ -1,0 +1,148 @@
+:root {
+    --bg: #f2f2f2;
+    --card: #ffffff;
+    --text: #000000;
+    --primary: #007bff;
+    --success: #28a745;
+    --hover: #e0e0e0;
+}
+
+body.dark {
+    --bg: #121212;
+    --card: #1e1e1e;
+    --text: #ffffff;
+    --hover: #2a2a2a;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    transition: background 0.3s, color 0.3s;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    padding: 20px;
+}
+
+.top-bar {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.top-bar button {
+    margin: 5px;
+    padding: 8px 14px;
+    border: none;
+    background: var(--primary);
+    color: white;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: transform 0.2s;
+}
+
+.top-bar button:hover {
+    transform: scale(1.05);
+}
+
+.calendar-container,
+.event-container {
+    max-width: 700px;
+    margin: 12px auto;
+    background: var(--card);
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#calendarBody {
+    margin-top: 15px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+}
+
+.day-cell {
+    border-radius: 8px;
+    padding: 10px;
+    min-height: 90px;
+    cursor: pointer;
+    background: var(--card);
+    transition: transform 0.2s, background 0.3s;
+}
+
+.day-cell:hover {
+    background: var(--hover);
+    transform: translateY(-3px);
+}
+
+.today {
+    outline: 2px solid var(--primary);
+}
+
+.day-title {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.event-dot {
+    background: var(--success);
+    color: white;
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.event-container input,
+.event-container button {
+    width: 100%;
+    padding: 8px;
+    margin-top: 8px;
+}
+
+.event-container button {
+    background: var(--success);
+    border: none;
+    color: white;
+    border-radius: 6px;
+}
+
+.event-container li {
+    background: var(--hover);
+    padding: 6px;
+    margin-top: 6px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.event-container span {
+    cursor: pointer;
+    color: red;
+}
+
+.fade {
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Advanced JavaScript Calendar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="top-bar">
+    <button onclick="setView('month')">Month</button>
+    <button onclick="setView('week')">Week</button>
+    <button onclick="setView('day')">Day</button>
+    <button id="themeToggle">🌙</button>
+</div>
+
+<div class="calendar-container">
+    <div class="calendar-header">
+        <button id="prevBtn">❮</button>
+        <h2 id="title"></h2>
+        <button id="nextBtn">❯</button>
+    </div>
+
+    <div id="calendarBody" class="fade"></div>
+</div>
+
+<div class="event-container fade">
+    <h3 id="selectedDate">Select a date</h3>
+    <input type="text" id="eventInput" placeholder="Event name">
+    <input type="time" id="eventTime">
+    <button id="addEventBtn">Add Event</button>
+    <ul id="eventList"></ul>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
